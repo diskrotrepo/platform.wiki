@@ -48,15 +48,15 @@ The return request is considered valid if the following states are true:
 
 In order to get a valid Bearer token you must pass the one-time use code returned by the callback to the following endpoint: https://api.diskrot.com/v1/authentication/token
 
-method: POST
+**method:** POST
 
-header:
+**header:**
 
 ```
 Content-Type: application/x-www-form-urlencoded
 ```
 
-body:
+**body:**
 ```
 'grant_type': 'authorization_code',
 'code': <code>,
@@ -64,7 +64,7 @@ body:
 'client_id': <applicationId>,
 ```
 
-Provided the code, redirectUri, and application match, you will receive the following response
+Provided the code, redirectUri, origin, and application match, you will receive the following response:
 
 ```json
 {
@@ -76,7 +76,73 @@ Provided the code, redirectUri, and application match, you will receive the foll
 }
 ```
 
+**Token Refresh**
+
+**id tokens** are good for 60 minutes, at which point they will expire and your application will need to request a new id token using a **refresh token** which is good for 30 days. In order to refresh your id token you will call the following endpoint: https://api.diskrot.com/v1/authentication/refresh
+
+Method: POST
+Header:
+```
+{
+ 'Accept': 'application/json'
+}
+```
+
+Body:
+
+```json
+{ 
+  "refreshToken": "<refreshToken>"
+}
+```
+
+In exchange you will receive the following:
 
 
+```json
+{
+   "idToken": "<idToken>",
+   "refreshToken": "<refreshToken>",
+   "expiresIn": "<time in seconds the id Token is valid>",
+   "email": "<email address of user>",
+   "localId": "<user id>"
+}
+```
 
+# Anonymous Login
 
+The anonymous flow is more simple, but provides less functionality. There is no redirect uri provided, you merely request tokens. There is still a requirement for the application to have been onboarded to the developer.diskrot.com portal.
+
+**Token Exchange**
+
+In order to get a valid Bearer token you will call the following endpoint: https://api.diskrot.com/v1/authentication/token
+
+**method:** POST
+
+**header:**
+
+```
+Content-Type: application/x-www-form-urlencoded
+```
+
+**body:**
+```
+'grant_type': 'anonymous',
+'client_id': <applicationId>,
+```
+
+Provided the application id exists and the request is from the expected origin, you will receive the following response:
+
+```json
+{
+   "idToken": "<idToken>",
+   "refreshToken": "<refreshToken>",
+   "expiresIn": "<time in seconds the id Token is valid>",
+   "email": "<email address of user>",
+   "localId": "<user id>"
+}
+```
+
+**Token Refresh**
+
+If the token has expired, simply request another anonymous token.
