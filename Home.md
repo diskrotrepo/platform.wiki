@@ -1,0 +1,1 @@
+The diskrot platform aims to empower developers working within and outside of the diskrot community with a common set of useful APIs for building their applications without having to worry about building out their own infrastructure. 
