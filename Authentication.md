@@ -48,7 +48,7 @@ The return request is considered valid if the following states are true:
 
 In order to get a valid Bearer token you must pass the one-time use code returned by the callback to the following endpoint: https://api.diskrot.com/v1/authentication/token
 
-**method:** POST
+**method:** POST\n
 
 **header:**
 
