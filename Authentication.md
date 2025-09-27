@@ -68,11 +68,11 @@ Provided the code, redirectUri, and application match, you will receive the foll
 
 ```json
 {
-   "idToken": <idToken>,
-   "refreshToken": <refreshToken>,
-   "expiresIn": <time in seconds the id Token is valid>,
-   "email": <email address of user>,
-   "localId": <user id>
+   "idToken": "<idToken>",
+   "refreshToken": "<refreshToken>",
+   "expiresIn": "<time in seconds the id Token is valid>",
+   "email": "<email address of user>",
+   "localId": "<user id>"
 }
 ```
 
