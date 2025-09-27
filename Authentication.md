@@ -40,9 +40,9 @@ Provided the user's credentials are valid, login.diskrot.com will redirect the u
 
 The return request is considered valid if the following states are true:
 
-1. The parameter `error` is null
+1. The parameter `error` IS null
 2. The `state` value matches the value you generated prior to making the authorization call
-3. The parameter `code` is not null
+3. The parameter `code` IS NOT null
 
 **Token Exchange**
 
