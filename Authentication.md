@@ -1,0 +1,32 @@
+# OAuth Authentication
+
+Diskrot provides two methods for authentication: anonymous and username/password. You'd use anonymous if you do not care about providing users with ability to store data, but for just about everything else you'll want to following the username/password flow.
+
+# Username Password Flow
+
+**Generate a CSRF State**
+
+While optional, it's certainly a good practice, and easy to implement to protect your application. Prior to making a request to diskrot, generate a CSRF state token as follows:
+
+```dart
+final r = Random.secure();
+final bytes = List<int>.generate(length, (_) => r.nextInt(256));
+return base64Url.encode(bytes).replaceAll('=', '');
+```
+
+Store this token in the browser's local storage for look up following authentication.
+
+**Performing an Authorization Request**
+
+You will call https://login.diskrot.com/oauth2/authorize with following query parameters
+
+client_id: The UUID provided to you when you onboarded your application through developer.diskrot.com
+redirect_uri: Where you want post login to redirect a user following successful authentication
+response_type: This will always be "code"
+state: The value of the CSRF for validation following successful authentication
+
+
+
+
+
+
