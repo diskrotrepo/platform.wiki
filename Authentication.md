@@ -36,6 +36,45 @@ Provided the user's credentials are valid, login.diskrot.com will redirect the u
 * error: Any error code
 * error_description: Any error description
 
+**Callback Validation**
+
+The return request is considered valid if the following states are true:
+
+1. The parameter `error` is null
+2. The `state` value matches the value you generated prior to making the authorization call
+3. The parameter `code` is not null
+
+**Token Exchange**
+
+In order to get a valid Bearer token you must pass the one-time use code returned by the callback to the following endpoint: https://api.diskrot.com/v1/authentication/token
+
+method: POST
+
+header:
+
+```
+Content-Type: application/x-www-form-urlencoded
+```
+
+body:
+```
+'grant_type': 'authorization_code',
+'code': <code>,
+'redirect_uri': <redirectUri>,
+'client_id': <applicationId>,
+```
+
+Provided the code, redirectUri, and application match, you will receive the following response
+
+```json
+{
+   "idToken": <idToken>,
+   "refreshToken": <refreshToken>,
+   "expiresIn": <time in seconds the id Token is valid>,
+   "email": <email address of user>,
+   "localId": <user id>
+}
+```
 
 
 
