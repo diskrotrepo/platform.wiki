@@ -8,6 +8,8 @@ Diskrot provides two methods for authentication: anonymous and username/password
 
 While optional, it's certainly a good practice, and easy to implement to protect your application. Prior to making a request to diskrot, generate a CSRF state token as follows:
 
+**Example Implementation**
+
 ```dart
 final r = Random.secure();
 final bytes = List<int>.generate(length, (_) => r.nextInt(256));
@@ -16,7 +18,7 @@ return base64Url.encode(bytes).replaceAll('=', '');
 
 Store this token in the browser's local storage for look up following authentication.
 
-**Performing an Authorization Request**
+## Performing an Authorization Request
 
 You will call https://login.diskrot.com/oauth2/authorize with following query parameters
 
@@ -24,6 +26,15 @@ You will call https://login.diskrot.com/oauth2/authorize with following query pa
 * redirect_uri: Where you want post login to redirect a user following successful authentication
 * response_type: This will always be "code"
 * state: The value of the CSRF for validation following successful authentication
+
+## Requesting Token following Callback
+
+Provided the user's credentials are valid, login.diskrot.com will redirect the user to the redirect_uri provided in the authorize request. That redirection will contain the following query parameters.
+
+* code: A value to passed to the token endpoint in exchange for a valid Bearer token
+* state: The CSRF token you generated within your web app
+* error: Any error code
+* error_description: Any error description
 
 
 
