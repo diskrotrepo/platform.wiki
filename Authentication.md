@@ -48,7 +48,8 @@ The return request is considered valid if the following states are true:
 
 In order to get a valid Bearer token you must pass the one-time use code returned by the callback to the following endpoint: https://api.diskrot.com/v1/authentication/token
 
-**method:** POST\n
+**method:** 
+POST
 
 **header:**
 
@@ -80,7 +81,9 @@ Provided the code, redirectUri, origin, and application match, you will receive 
 
 **id tokens** are good for 60 minutes, at which point they will expire and your application will need to request a new id token using a **refresh token** which is good for 30 days. In order to refresh your id token you will call the following endpoint: https://api.diskrot.com/v1/authentication/refresh
 
-Method: POST
+**Method**: 
+POST
+
 Header:
 ```
 {
@@ -117,7 +120,8 @@ The anonymous flow is more simple, but provides less functionality. There is no 
 
 In order to get a valid Bearer token you will call the following endpoint: https://api.diskrot.com/v1/authentication/token
 
-**method:** POST
+**method:** 
+POST
 
 **header:**
 
