@@ -20,10 +20,10 @@ Store this token in the browser's local storage for look up following authentica
 
 You will call https://login.diskrot.com/oauth2/authorize with following query parameters
 
-client_id: The UUID provided to you when you onboarded your application through developer.diskrot.com
-redirect_uri: Where you want post login to redirect a user following successful authentication
-response_type: This will always be "code"
-state: The value of the CSRF for validation following successful authentication
+* client_id: The UUID provided to you when you onboarded your application through developer.diskrot.com
+* redirect_uri: Where you want post login to redirect a user following successful authentication
+* response_type: This will always be "code"
+* state: The value of the CSRF for validation following successful authentication
 
 
 
